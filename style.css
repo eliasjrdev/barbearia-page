@@ -1,0 +1,453 @@
+*{
+    /*Usamos estes "resets" por causa do cenceito de cascata do css que é basicamente
+    um algoritmo que o navegador usa para decidir qual valor final uma propriedade CSS 
+    deve ter, quando existem várias regras competindo entre si.
+
+    Ou seja: Temos estilos vindos de vários lugares (autor, navegador, usuário)
+    Alguns têm mais prioridade que outros, as vezes vários definem a mesma propriedade,
+    a cascata decide qual vence.
+
+    Todo navegador vem com um arquivo CSS interno que define estilos padrões para
+    a página e por isso usamos desta forma o css reset. Ele remove inconsistências
+    entre navegadores e deixa tudo em um estado básico e previsível para aplicarmos
+    depois o estilo que quisermos.
+    */
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/*
+CSS SEGUNDO A DOCUMENTAÇÃO DA MDN docs
+- Sintaxe 
+*/
+
+/* CSS STATEMENTS */
+/*Tudo em CSS é um "statement" um (bloco de instruções) e existem 3 tipos de statements no CSS: 
+ 1 - Rulesets:(Tipo mais comum, regras normais)
+    p {
+        color: red;
+        font-size: 16px;
+    }
+
+ 2 - At-rules: Statements que começam com @
+
+ 3 - Statements inválidos: Se um statement não é ruleset nem é at-rule então ele é inválido e o CSS simplesmente ignora.
+
+*/
+
+/* Aqui temos um exemplo de 2 statements do tipo At-rules*/
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Sono:wght@200..800&family=TikTok+Sans:opsz,wght@12..36,300..900&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap');
+:root{
+    --fonte-primaria: "Bodoni Moda", serif;
+    --fonte-secundária:  "Vend Sans", sans-serif;
+    --corFundo-primaria: #a39c9627;
+    --corFundo-secundaria: #0e0f0a34;
+}
+
+header{
+    /* O "header" é uma "propriedade": um identificador que possui um nome legível, que define o que será considerado ou editado; */
+
+    /* Tudo que está aqui dentro do "header" é um "valor": "Valores" descrevem como o recurso será tratado pelo motor do navegador.
+    Cada propriedade possui um conjunto de valores válidos, definida por uma gramática formal, bem como um significado semântico,
+    implementado para o motor do navegador.*/
+
+    background: url('assets/photo-1672257493395-c6cb634397e2.jpg') center center / cover no-repeat;
+    /* Acima temos um exemplo do conceito de Shorthand: Que são propriedades de CSS que permitem o desenvolvedor 
+    setar os valores de outras propriedades de CSS simultaneamente */
+
+    width: 100vw;
+    height: 600px;
+    color: white;
+    position: relative;
+    
+
+    /* A junção de "propriedade" + "Valor" = "Declaração" CSS */
+
+    /* Declarações são agrupadas em blocos, que estão delimitados na estrutura com uma chave de abertura, '{' e fechadas com outra, '}'.
+    Os blocos as vezes podem estar aninhados, a abertura e fechamento de chaves no bloco CSS deve ser realizada. */
+
+    /* Esses blocos são chamados de blocos de declaração */
+}
+
+header div{
+    position: absolute;
+    width: 1000px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+header div h1{
+    font:bold 7em var(--fonte-primaria);
+    text-shadow: 1px 2px 12px rgba(0,0,0,1);
+}
+
+header div h2{
+    font: 1.7em var(--fonte-secundária);
+    text-shadow: 1px 2px 12px rgba(0,0,0,1);
+    margin-bottom: 35px;
+}
+
+header div a{
+    background-color: #1b921f;
+    font: 1.5em var(--fonte-secundária);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 30px;
+    text-decoration: none;
+    text-shadow: 1px 2px 12px rgba(0,0,0,1);
+    box-shadow: 1px 2px 12px rgba(0,0,0,1);
+}
+
+header div a:hover{
+    background-color: #02ad08;
+}
+
+h2{
+    margin-bottom: 20px;
+    font-size: 2.2em;
+    text-shadow: 1px 2px 12px rgba(0, 0, 0, 0.242);
+}
+
+/* Sessão "Sobre" */
+.sobre{
+    background-color: var(--corFundo-primaria);
+    padding: 24px;
+    height: 400px;
+    font-family: var(--fonte-primaria);
+}
+
+.sobre-container{
+    width: 100%;
+    height: 100%;
+    /* EXEMPLO DO CONCEITO DE ESPECIFICIDADE EM CSS*/
+    /* A especificação é a maneira de como os navegadores definem
+    quais valores de propriedades são os mais relevantes para o elemento 
+    a ser utilizado.*/
+
+    /* Aqui estou dizendo que todo texto que estiver dentro da div que tem a class 
+    "sobre-container" vai ter esta fonte. Mas a frente vou precisar mudar isso porque 
+    dentro dessa div existe uma lista e dentro dessa lista tem alguns subtitulos
+    <h3> que eu gostaria que tivesse a fonte primaria. Neste caso vou fazer o seguinte:width: width:width:width:
+    .sobre-container ul li h3{
+        font-family: var(--fonte-primaria);
+    }
+    Isso vai sobrepor esta instrução  ;*/
+    font-family: var(--fonte-secundária);
+}
+
+/* Dentro do primeiro paragráfo que esta em <article> temos uma palavra que está dentro das tags
+<em></em> este é um exemplo do conceito de "Herança" em Css. Onde o conteúdo de <em> recebe naturalmente
+o mesmo valor de "color" setado para seu elemento pai <article> já que não foi setado especificamente
+uma outra cor para <em> em nenhum outro momento. */
+
+.sobre-container article,
+.sobre-container ul {
+    display: table-cell;
+    vertical-align: middle; 
+    text-align: center;
+    list-style: none;
+}
+
+.sobre-container article{
+    padding: 0px 24px;
+    text-align: center;
+    font-size: 19px;
+    width: 700px;
+    height: 100%;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.283);
+}
+
+.sobre-container ul {
+    text-align: center;
+    width: 450px;
+    text-align: end;
+}
+
+.sobre-container ul li{
+    /* Aqui as propriedades padding, border e margin são exemplos do conceito de Box model, que descreve o 
+    conteúdo do espaço ocupado por um elemento. */
+    background-color: white;
+    width: 370px;
+    cursor: pointer;
+    border:#A18E7E;
+    padding: 20px;
+    display: inline-block;
+    margin-bottom: 25px;
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.283);
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sobre-container ul li h3{
+    /* EXEMPLO DO CONCEITO DE ESPECIFICIDADE EM CSS*/
+    /* Esta regra esta sobrescrevendo a regra anterior que colocava tudo dentro de "sobre-container"
+    com font-family: var(--fonte-secundaria); 
+    
+    Isso acontece por causa da especificidade do CSS.
+    O calculo funciona assim.
+    Existem 3 grupos que dividem os seletores. São eles: 
+    Grupo A: IDs (#meu-id)
+    Grupo B: Classes, atributos e pseudo-classes (.classe, [type="text"], :hover, :focus)
+    Grupo C: Elementos e pseudo-elementos (div, h1, p, ::before)
+    
+    Cada seletor desse soma 1 ponto na hora de sua declaração. Neste caso especifico
+    temos aqui:
+    .sobre-container = 1 ponto no grupo B
+    ul = 1 ponto no grupo C
+    li = 1 ponto no grupo C
+    h3 = 1 ponto no grupo C
+    No final de tudo temos: (0: A, 1: B, 3: C)
+    Então na soma a especificidade desta instrução ganha da anterior*/
+    font: bold 20px var(--fonte-primaria);
+}
+
+.sobre-container ul li:hover{
+   transform: scale(1.03);
+   
+}
+
+/*Sessão Horário de funcionamento*/
+.horarios{
+    height: 600px;
+    background-color: var(--corFundo-secundaria);
+    padding: 24px;
+}
+
+
+.container-table{
+    height: 90%;
+    text-align: center;
+
+}
+
+.horarios table{
+    background-color: white;
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.283);
+    border-radius: 10px;
+    padding: 15px;
+    height: 270px;
+    width: 900px;
+    margin: 0 auto;
+    font: 20px var(--fonte-secundária);
+    cursor: pointer;
+}
+
+.container-table th{
+    border: 2px solid rgba(0, 0, 0, 0.409);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: start;
+}
+
+.container-table td{
+    border: 2px solid rgba(0, 0, 0, 0.409);
+    border-radius: 10px;
+}
+
+.container-table th:hover,
+.container-table td:hover{
+    background-color:var(--corFundo-primaria);
+}
+
+.container-table tfoot td{
+    padding: 10px;
+    text-align: center;
+}
+
+.container-table a{
+    display: inline-block;
+    background-color: #1b921f;
+    margin-top: 20px;
+    font: 1.5 var(--fonte-secundária);
+    width: 500px;
+    color: white;
+    border-radius: 10px;
+    padding: 12px 30px;
+    text-decoration: none;
+    text-shadow: 1px 2px 12px rgba(0,0,0,1);
+    box-shadow: 1px 2px 12px rgba(0,0,0,1);
+}
+
+.container-table a:hover{
+    background-color: #02ad08;
+}
+
+.precos{
+    height: 300px;
+    padding: 24px;
+    background-color: var(--corFundo-primaria);
+}
+
+.precos ul{
+    text-align: start;
+    height: 200px;
+    vertical-align: top;
+    text-align: justify;
+}
+
+.precos ul li{
+    background-color: white;
+    position: relative;
+    text-align: center;
+    width: 340px;
+    height: 200px;
+    border-radius: 12px;
+    display: inline-block;
+    vertical-align: top;
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.283);
+}
+
+.precos ul::after{
+    content: "";
+    display: inline-block;
+    width: 100%;
+    height: 0;
+}
+
+.precos ul li .conteudo-lista{
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.precos ul li .conteudo-lista h3{
+    font-size: 30px;
+}
+
+.precos ul li .conteudo-lista p{
+    font-family: var(--fonte-secundária);
+}
+
+.precos ul li .conteudo-lista a{
+    display: inline-block;
+    background-color: #1b921f;
+    margin-top: 20px;
+    font: 1.5 var(--fonte-secundária);
+    width: 170px;
+    color: white;
+    border-radius: 10px;
+    padding: 12px 30px;
+    text-decoration: none;
+    text-shadow: 1px 2px 12px rgba(0,0,0,1);
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.62);
+}
+
+.precos ul li .conteudo-lista a:hover{
+    background-color: #02ad08;
+}
+
+.galeria{
+    padding: 24px;
+    background-color: var(--corFundo-secundaria);
+}
+
+figure{
+    text-align: justify;
+    cursor: pointer;
+}
+
+figure::after{
+    content: "";
+    display: inline-block;
+    width: 100%; 
+}
+
+figure img{
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.62)
+}
+
+figure img:hover{
+    transform: scale(1.03);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.contato{
+    padding: 24px;
+    height: 300px;
+    background-color: var(--corFundo-primaria);
+}
+
+.contato ul{
+    text-align: start;
+    height: 200px;
+    vertical-align: top;
+    text-align: justify;
+}
+
+.contato ul li{
+    background-color: white;
+    font-size: 20px;
+    position: relative;
+    text-align: center;
+    width: 270px;
+    height: 200px;
+    border-radius: 12px;
+    display: inline-block;
+    vertical-align: top;
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.283);
+}
+
+.contato ul::after{
+    content: "";
+    display: inline-block;
+    width: 100%;
+    height: 0;
+}
+
+.contato ul li .conteudo-contato{
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.conteudo-contato a{
+    display: inline-block;
+    background-color: #1b921f;
+    margin-top: 20px;
+    font: 1 var(--fonte-secundária);
+    width: 120px;
+    color: white;
+    border-radius: 10px;
+    padding: 12px 30px;
+    text-decoration: none;
+    text-shadow: 1px 2px 12px rgba(0,0,0,1);
+    box-shadow: 1px 2px 12px rgba(0, 0, 0, 0.62);
+}
+
+.conteudo-contato a:hover{
+    background-color: #02ad08;
+}
+
+.conteudo-contato ion-icon{
+    font-size: 40px;
+}
+
+.conteudo-contato p{
+    padding: 12px;
+}
+
+footer{
+    height: 230px;
+    padding: 24px;
+    background-color: #18191B;
+    color: white;
+    line-height: 2.5;
+}
+
+
+
+
+
